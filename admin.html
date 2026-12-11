@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Pass It On · Admin</title>
+<script src="js/firebase-config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3b332c;--soft:#6f6357;--paper:#fffaf1;--line:#e6dccb;--coral:#ff8466}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#f5efe4;color:var(--ink);font:15px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px max(4vw,14px);background:var(--paper);border-bottom:1.5px solid var(--line)}
+h1{font:700 26px Mali,sans-serif;margin:0 auto 0 0}h2{font:700 20px Mali,sans-serif;margin:22px 0 8px}
+main{max-width:1100px;margin:0 auto;padding:10px max(4vw,14px) 60px}
+button{font:inherit;min-height:40px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;color:var(--ink)}
+button.main{background:var(--coral);border-color:var(--coral);color:#3a140a;font-weight:600}button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px}.tile b{display:block;font:700 28px Mali,sans-serif}
+.item{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}.meta{font-size:12.5px;color:var(--soft)}.item p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--coral)}
+.trow{display:flex;gap:10px;align-items:center;font-size:13.5px;margin:4px 0}.trow span:first-child{width:150px}
+.note{color:var(--soft)}
+</style></head><body>
+<header><h1>Pass It On · Admin</h1><span id="who" class="note"></span><button id="signin" class="main" hidden>Sign in with Google</button><button id="out" hidden>Sign out</button></header>
+<main>
+  <nav class="row" id="tabs" hidden><button data-tab="fb" aria-pressed="true">Feedback</button><button data-tab="rep" aria-pressed="false">Reports</button><button data-tab="chat" aria-pressed="false">Chat</button><button data-tab="bans" aria-pressed="false">Bans</button><button data-tab="gifts" aria-pressed="false">Gifts</button></nav>
+  <div id="view"><p class="note">Loading…</p></div>
+</main>
+<script type="module" src="js/admin.js"></script>
+</body></html>
